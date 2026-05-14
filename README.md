@@ -1,21 +1,81 @@
-```txt
+# Siluet Catalog Next.js
+
+## Project Overview
+- **Name**: Siluet Catalog Next.js
+- **Goal**: Перенести дизайн из предоставленного ZIP-файла максимально один-в-один в рабочий Next.js сайт.
+- **Main Features**:
+  - SVG-макеты из ZIP подключены напрямую как визуальная основа страниц, чтобы сохранить дизайн без перерисовки и искажений.
+  - Кликабельная навигация поверх оригинальных SVG-макетов.
+  - Каталог товаров и карточка товара связаны с PostgreSQL Neon.
+  - Форма оформления заказа сохраняет заказ в PostgreSQL Neon через API route.
+
+## Completed Features
+- Главная страница: `/`
+- Каталог: `/catalog`
+- Страница товара: `/product` и `/product/[slug]`
+- Оформление заказа: `/checkout`
+- API товаров: `GET /api/products`
+- API заказов: `POST /api/orders`
+- Таблицы PostgreSQL: `products`, `orders`, `order_items`
+- Seed-данные товаров в Neon PostgreSQL
+
+## Functional Entry URIs
+- `GET /` — главная SVG-страница с интерактивными областями.
+- `GET /catalog` — SVG-страница всех товаров, клики ведут на товары из БД.
+- `GET /product` — редирект на первый товар из БД.
+- `GET /product/{slug}` — карточка товара с данными из PostgreSQL.
+- `GET /checkout` — оформление заказа.
+- `GET /api/products` — JSON список товаров.
+- `POST /api/orders` — создание заказа.
+
+Example order payload:
+```json
+{
+  "name": "Client",
+  "phone": "+79990000000",
+  "email": "client@example.com",
+  "address": "Delivery address",
+  "comment": "Comment",
+  "items": [{ "productId": 1, "quantity": 1 }]
+}
+```
+
+## Data Architecture
+- **Database**: Neon PostgreSQL
+- **Connection**: `DATABASE_URL` from environment variables (`.env.local` for local development; not committed)
+- **Tables**:
+  - `products`: product catalog
+  - `orders`: customer order header
+  - `order_items`: products inside an order
+
+## User Guide
+1. Open `/` to see the main Siluet page.
+2. Use clickable zones on the SVG layout to go to catalog/product/checkout.
+3. Open `/catalog` to select products.
+4. Open `/checkout`, fill the form, and submit order.
+5. Order is saved in PostgreSQL Neon.
+
+## Local Development
+```bash
 npm install
-npm run dev
+npm run db:init
+npm run build
+npm run start
 ```
 
-```txt
-npm run deploy
+PM2 sandbox run:
+```bash
+pm2 start ecosystem.config.cjs
 ```
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+## Deployment Status
+- **Platform for this implementation**: Next.js Node runtime
+- **Database**: Neon PostgreSQL
+- **Status**: Built for local PM2 run and GitHub push
+- **Last Updated**: 2026-05-14
 
-```txt
-npm run cf-typegen
-```
-
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
-
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
-```
+## Not Yet Implemented / Recommended Next Steps
+- Exact hotspot coordinates can be fine-tuned after visual QA in browser.
+- Add admin panel for editing products/orders.
+- Add cart state with multiple products instead of default single-product quick order.
+- Add production hosting env variables before deployment.

@@ -1,20 +1,31 @@
 {
-  "name": "webapp",
-  "type": "module",
+  "name": "siluet-catalog-next",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "db:init": "tsx scripts/init-db.ts",
+    "lint": "next lint",
+    "git:status": "git status",
+    "git:log": "git log --oneline"
   },
   "dependencies": {
-    "hono": "^4.12.12"
+    "@types/pg": "^8.11.10",
+    "dotenv": "^17.4.2",
+    "next": "^15.3.2",
+    "pg": "^8.13.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@hono/vite-build": "^1.2.0",
-    "@hono/vite-dev-server": "^0.18.2",
-    "vite": "^6.3.5",
-    "wrangler": "^4.4.0"
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.3.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
   }
 }

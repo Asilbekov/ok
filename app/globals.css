@@ -1,0 +1,154 @@
+:root {
+  --page-bg: #f9f7f5;
+  --ink: #181614;
+  --muted: rgba(24, 22, 20, 0.62);
+  --accent: #8a6f56;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--page-bg); color: var(--ink); }
+body { font-family: Arial, Helvetica, sans-serif; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+
+.design-shell {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--page-bg);
+  display: flex;
+  justify-content: center;
+}
+
+.design-stage {
+  position: relative;
+  width: min(100vw, 1920px);
+  margin: 0 auto;
+  line-height: 0;
+  background: var(--page-bg);
+}
+
+.design-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  display: block;
+  z-index: 5;
+  border-radius: 16px;
+  color: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid rgba(138, 111, 86, 0.75);
+  outline-offset: 4px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.floating-status {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  max-width: 360px;
+  padding: 13px 16px;
+  border: 1px solid rgba(24, 22, 20, .12);
+  border-radius: 999px;
+  background: rgba(249, 247, 245, .88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 45px rgba(24, 22, 20, .10);
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(24, 22, 20, .72);
+}
+
+.product-data-panel {
+  position: absolute;
+  z-index: 8;
+  left: 8.3%;
+  top: 16.9%;
+  width: 31.8%;
+  min-height: 9.2%;
+  line-height: 1.25;
+  color: #171513;
+  pointer-events: none;
+}
+
+.product-data-panel h1 {
+  margin: 0 0 1.05vw;
+  font-size: clamp(22px, 2.2vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.product-data-panel p {
+  margin: 0 0 .7vw;
+  max-width: 520px;
+  font-size: clamp(12px, .9vw, 18px);
+  color: rgba(24, 22, 20, .66);
+}
+
+.product-data-panel strong {
+  display: block;
+  margin-top: 1.15vw;
+  font-size: clamp(17px, 1.45vw, 29px);
+  font-weight: 400;
+}
+
+.checkout-layer {
+  position: absolute;
+  z-index: 8;
+  left: 51%;
+  top: 25.2%;
+  width: 32.5%;
+  line-height: 1;
+}
+
+.checkout-form {
+  display: grid;
+  gap: clamp(8px, .85vw, 16px);
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  border: 1px solid rgba(24, 22, 20, .12);
+  border-radius: 0;
+  padding: clamp(10px, .9vw, 17px) clamp(12px, 1.05vw, 20px);
+  background: rgba(255, 255, 255, .50);
+  color: #181614;
+  outline: none;
+  font-size: clamp(12px, .9vw, 17px);
+}
+
+.checkout-form textarea { min-height: clamp(70px, 5.5vw, 108px); resize: vertical; }
+.checkout-form button {
+  border: 0;
+  background: #181614;
+  color: #fff;
+  padding: clamp(12px, 1vw, 18px) clamp(16px, 1.2vw, 24px);
+  cursor: pointer;
+  letter-spacing: .02em;
+  font-size: clamp(12px, .88vw, 16px);
+}
+
+.checkout-result {
+  margin-top: 12px;
+  min-height: 20px;
+  color: rgba(24, 22, 20, .7);
+  font-size: clamp(11px, .78vw, 15px);
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .design-stage { width: 1920px; transform: scale(calc(100vw / 1920)); transform-origin: top left; }
+  .design-shell { justify-content: flex-start; overflow-x: hidden; }
+  .floating-status { left: 12px; right: 12px; bottom: 12px; border-radius: 20px; }
+}
