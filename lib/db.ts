@@ -1,7 +1,4 @@
-import { config } from 'dotenv'
 import { Pool } from 'pg'
-
-config({ path: '.env.local' })
 
 export type Product = {
   id: number

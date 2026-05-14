@@ -194,3 +194,45 @@ button, input, textarea { font: inherit; }
   left: 99%;
   top: -17%;
 }
+
+/* One-to-one preservation mode: interactive controls sit over the SVG without redrawing the design. */
+.floating-status {
+  display: none;
+}
+
+.product-data-panel {
+  opacity: 0;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  background: transparent;
+  border-color: transparent;
+  color: #181614;
+  box-shadow: none;
+}
+
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder {
+  color: transparent;
+}
+
+.checkout-form button,
+.clear-cart-button {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: transparent !important;
+}
+
+.checkout-result,
+.cart-counter {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
