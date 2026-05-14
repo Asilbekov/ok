@@ -1,50 +1,60 @@
-import { CartIndicator } from '@/components/CartIndicator'
-import { DesignFrame } from '@/components/DesignFrame'
+import Link from 'next/link'
 import { ProductActions } from '@/components/ProductActions'
-import { getProductBySlug } from '@/lib/db'
+import { ProductCard } from '@/components/ProductCard'
+import { SiteHeader } from '@/components/SiteHeader'
+import { getProductBySlug, getProducts } from '@/lib/db'
 import { fallbackProducts } from '@/lib/fallback'
 
 export const dynamic = 'force-dynamic'
 
-type Props = {
-  params: Promise<{ slug: string }>
-}
-
+type Props = { params: Promise<{ slug: string }> }
 const money = new Intl.NumberFormat('ru-RU')
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params
+  let products = fallbackProducts
   let product = fallbackProducts.find((item) => item.slug === slug) ?? fallbackProducts[0]
-  let dbStatus = 'Карточка товара открыта. Используется PostgreSQL Neon.'
   try {
+    products = await getProducts()
     product = (await getProductBySlug(slug)) ?? product
-    dbStatus = `Товар загружен из Neon PostgreSQL: ${product.name}.`
   } catch {
-    dbStatus = 'Карточка открыта. Временно показан fallback, проверьте соединение с БД.'
+    products = fallbackProducts
   }
+  const related = products.filter((item) => item.slug !== product.slug).slice(0, 4)
 
   return (
-    <DesignFrame
-      src="/designs/product.svg"
-      width={1920}
-      height={2680}
-      alt={`Страница товара Siluet — ${product.name}`}
-      status={dbStatus}
-      hotspots={[
-        { href: '/', label: 'На главную', left: 7.2, top: 4.4, width: 9.2, height: 1.7 },
-        { href: '/catalog', label: 'Все товары', left: 16.9, top: 4.4, width: 9.2, height: 1.7 },
-        { href: '/checkout', label: 'Оформить заказ', left: 52.0, top: 43.4, width: 23.4, height: 3.2 },
-        { href: '/checkout', label: 'Корзина', left: 75.9, top: 4.4, width: 8.8, height: 1.7 }
-      ]}
-    >
-      <article className="product-data-panel" aria-live="polite">
-        <h1>{product.name}</h1>
-        <p>{product.category}</p>
-        <p>{product.description}</p>
-        <strong>{money.format(product.price)} ₽</strong>
-      </article>
-      <ProductActions product={product} />
-      <CartIndicator />
-    </DesignFrame>
+    <main className="page-shell product-page">
+      <SiteHeader />
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link href="/">Главная</Link><span>/</span><Link href="/catalog">Каталог</Link><span>/</span><span>{product.name}</span>
+      </nav>
+      <section className="product-detail">
+        <aside className="product-gallery">
+          <img className="product-main-image" src={product.image || '/assets/extracted/1128754061.png'} alt={product.name} />
+          <div className="thumb-row">
+            {related.slice(0, 3).map((item) => <img key={item.slug} src={item.image || ''} alt="" />)}
+          </div>
+        </aside>
+        <article className="product-info-panel">
+          <p className="eyebrow">{product.category}</p>
+          <h1>{product.name}</h1>
+          <p className="product-description">{product.description}</p>
+          <strong className="product-price">{money.format(product.price)} ₽</strong>
+          <ProductActions product={product} />
+          <dl className="product-notes">
+            <div><dt>Состав</dt><dd>натуральные ткани, мягкая фактура</dd></div>
+            <div><dt>Доставка</dt><dd>курьером или самовывозом после подтверждения</dd></div>
+            <div><dt>Посадка</dt><dd>свободная, как в editorial-съёмке Siluet</dd></div>
+          </dl>
+        </article>
+      </section>
+      <section className="section-heading">
+        <p className="eyebrow">похожие товары</p>
+        <h2>Соберите образ</h2>
+      </section>
+      <section className="product-grid related-grid">
+        {related.map((item, index) => <ProductCard key={item.slug} product={item} index={index} />)}
+      </section>
+    </main>
   )
 }

@@ -2,13 +2,15 @@
 
 ## Project Overview
 - **Name**: Siluet Catalog Next.js
-- **Goal**: Перенести дизайн из предоставленного ZIP-файла максимально один-в-один в рабочий Next.js сайт.
+- **Goal**: Полноценный Next.js fashion e-commerce сайт, визуально максимально близкий к предоставленным SVG-макетам Siluet, но реализованный настоящими HTML/CSS секциями, карточками, формами и API.
 - **Main Features**:
-  - SVG-макеты из ZIP подключены напрямую как визуальная основа страниц, чтобы сохранить дизайн без перерисовки и искажений.
-  - Кликабельная навигация поверх оригинальных SVG-макетов.
-  - Каталог товаров и карточка товара связаны с PostgreSQL Neon.
-  - Форма оформления заказа сохраняет заказ в PostgreSQL Neon через API route.
-  - Клиентская корзина работает через localStorage и невидимые/минимальные overlay-controls поверх SVG.
+  - Реальная HTML/CSS вёрстка вместо SVG overlay: header, hero, editorial block, catalog grid, product page, checkout.
+  - Изображения извлечены из SVG-макетов и используются как настоящие product/editorial assets.
+  - Каталог товаров связан с PostgreSQL Neon.
+  - Поиск, фильтры по категориям и сортировка работают на клиенте.
+  - Карточка товара поддерживает выбор размера, количество, добавление в корзину и быстрый checkout.
+  - Корзина хранится в localStorage и синхронизируется со счётчиком.
+  - Форма оформления заказа сохраняет заказ в PostgreSQL Neon через Next.js API route.
 
 ## Completed Features
 - Главная страница: `/`
@@ -16,18 +18,20 @@
 - Страница товара: `/product` и `/product/[slug]`
 - Оформление заказа: `/checkout`
 - API товаров: `GET /api/products`
+- API одного товара: `GET /api/products/[slug]`
 - API заказов: `POST /api/orders`
-- Интерактивная корзина: добавление товара с карточки, счётчик корзины, очистка корзины, заказ выбранных товаров
+- Интерактивная корзина: добавление товара, количество, счётчик, очистка корзины, заказ выбранных товаров
 - Таблицы PostgreSQL: `products`, `orders`, `order_items`
 - Seed-данные товаров в Neon PostgreSQL
 
 ## Functional Entry URIs
-- `GET /` — главная SVG-страница с интерактивными областями.
-- `GET /catalog` — SVG-страница всех товаров, клики ведут на товары из БД.
+- `GET /` — полноценная HTML/CSS главная страница Siluet.
+- `GET /catalog` — каталог с поиском, категориями, сортировкой и карточками товаров.
 - `GET /product` — редирект на первый товар из БД.
 - `GET /product/{slug}` — карточка товара с данными из PostgreSQL.
-- `GET /checkout` — оформление заказа.
+- `GET /checkout` — корзина и оформление заказа.
 - `GET /api/products` — JSON список товаров.
+- `GET /api/products/{slug}` — JSON одного товара.
 - `POST /api/orders` — создание заказа.
 
 Example order payload:
@@ -49,13 +53,17 @@ Example order payload:
   - `products`: product catalog
   - `orders`: customer order header
   - `order_items`: products inside an order
+- **Assets**:
+  - Original SVG references: `public/designs/`
+  - Extracted product/editorial images: `public/assets/extracted/`
 
 ## User Guide
-1. Open `/` to see the main Siluet page.
-2. Use clickable zones on the SVG layout to go to catalog/product/checkout.
-3. Open `/catalog` to select products.
-4. Open `/checkout`, fill the form, and submit order.
-5. Order is saved in PostgreSQL Neon.
+1. Open `/` to see the main Siluet landing page.
+2. Go to `/catalog` and use category filters, search, and sorting.
+3. Open any product card.
+4. Choose size/quantity and add product to cart or buy immediately.
+5. Open `/checkout`, adjust quantity, fill the form, and submit order.
+6. Order is saved in PostgreSQL Neon.
 
 ## Local Development
 ```bash
@@ -70,14 +78,15 @@ PM2 sandbox run:
 pm2 start ecosystem.config.cjs
 ```
 
-## Deployment Status
-- **Platform for this implementation**: Next.js Node runtime
+## Deployment / Runtime Status
+- **Runtime**: Next.js Node runtime
 - **Database**: Neon PostgreSQL
-- **Status**: Built for local PM2 run and GitHub push
+- **Local sandbox URL**: available after PM2 start on port 3000
+- **Status**: Build passed, PM2 run passed, API/products and API/orders tested
 - **Last Updated**: 2026-05-14
 
-## Not Yet Implemented / Recommended Next Steps
-- Exact hotspot coordinates can be fine-tuned after visual QA in browser.
+## Recommended Next Steps
+- Fine-tune exact typography/spacing after browser pixel QA against the SVG files.
 - Add admin panel for editing products/orders.
-- Extend product-card hotspots to all products if future SVG versions expose exact coordinates.
+- Add payment provider integration if needed.
 - Add production hosting env variables before deployment.

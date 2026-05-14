@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 
 type CartItem = {
@@ -7,16 +8,18 @@ type CartItem = {
   slug: string
   name: string
   price: number
+  image?: string | null
   quantity: number
 }
 
 function readCart(): CartItem[] {
   if (typeof window === 'undefined') return []
-  try {
-    return JSON.parse(window.localStorage.getItem('siluet-cart') || '[]')
-  } catch {
-    return []
-  }
+  try { return JSON.parse(window.localStorage.getItem('siluet-cart') || '[]') } catch { return [] }
+}
+
+function writeCart(cart: CartItem[]) {
+  window.localStorage.setItem('siluet-cart', JSON.stringify(cart))
+  window.dispatchEvent(new CustomEvent('siluet-cart-updated'))
 }
 
 export function CheckoutForm() {
@@ -43,6 +46,14 @@ export function CheckoutForm() {
     window.dispatchEvent(new CustomEvent('siluet-cart-updated'))
   }
 
+  function changeQty(productId: number, delta: number) {
+    const next = cart
+      .map((item) => item.productId === productId ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item)
+      .filter((item) => item.quantity > 0)
+    setCart(next)
+    writeCart(next)
+  }
+
   async function submitOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setLoading(true)
@@ -67,7 +78,7 @@ export function CheckoutForm() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data?.error || 'Ошибка заказа')
-      setResult(`Заказ №${data.order.id} сохранён в PostgreSQL Neon.`)
+      setResult(`Заказ №${data.order.id} создан. Мы свяжемся с вами для подтверждения.`)
       event.currentTarget.reset()
       clearCart()
     } catch (error) {
@@ -78,19 +89,37 @@ export function CheckoutForm() {
   }
 
   return (
-    <form className="checkout-form" onSubmit={submitOrder}>
-      <input name="name" placeholder="Ваше имя" required />
-      <input name="phone" placeholder="Телефон" required />
-      <input name="email" type="email" placeholder="E-mail" />
-      <input name="address" placeholder="Адрес доставки" />
-      <textarea name="comment" placeholder="Комментарий к заказу" />
-      <input type="hidden" name="cart" value={JSON.stringify(cart)} readOnly />
-      <button type="submit" disabled={loading}>{loading ? 'Сохраняем...' : 'Оформить заказ'}</button>
-      <button type="button" className="clear-cart-button" onClick={clearCart}>Очистить корзину</button>
-      <output className="checkout-result">
-        {cart.length ? `В корзине: ${cart.length} поз., сумма ${total.toLocaleString('ru-RU')} ₽. ` : 'Корзина пуста, будет оформлен демо-товар. '}
-        {result}
-      </output>
-    </form>
+    <section className="checkout-content">
+      <div className="checkout-list">
+        <h2>Ваш заказ</h2>
+        {cart.length ? cart.map((item) => (
+          <article className="checkout-item" key={item.productId}>
+            <img src={item.image || '/assets/extracted/1128754061.png'} alt="" />
+            <div>
+              <Link href={`/product/${item.slug}`}>{item.name}</Link>
+              <span>{item.price.toLocaleString('ru-RU')} ₽</span>
+            </div>
+            <div className="mini-qty">
+              <button type="button" onClick={() => changeQty(item.productId, -1)}>−</button>
+              <output>{item.quantity}</output>
+              <button type="button" onClick={() => changeQty(item.productId, 1)}>+</button>
+            </div>
+          </article>
+        )) : <p className="checkout-empty">Корзина пуста. Если отправить форму, будет создан заказ с демо-товаром.</p>}
+        <div className="checkout-total"><span>Итого</span><strong>{total.toLocaleString('ru-RU')} ₽</strong></div>
+        <button type="button" className="clear-cart-button" onClick={clearCart}>Очистить корзину</button>
+      </div>
+
+      <form className="checkout-form" onSubmit={submitOrder}>
+        <h2>Оформление</h2>
+        <input name="name" placeholder="Ваше имя" required />
+        <input name="phone" placeholder="Телефон" required />
+        <input name="email" type="email" placeholder="E-mail" />
+        <input name="address" placeholder="Адрес доставки" />
+        <textarea name="comment" placeholder="Комментарий к заказу" />
+        <button type="submit" disabled={loading}>{loading ? 'Сохраняем...' : 'Оформить заказ'}</button>
+        <output className="checkout-result">{result}</output>
+      </form>
+    </section>
   )
 }

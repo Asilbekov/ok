@@ -1,4 +1,5 @@
 import { Pool } from 'pg'
+import { productImages } from './catalog'
 
 export type Product = {
   id: number
@@ -42,13 +43,20 @@ if (process.env.NODE_ENV !== 'production') {
   globalThis.siluetPgPool = pool
 }
 
+function withProductImage(product: Product, index: number): Product {
+  return {
+    ...product,
+    image: product.image || productImages[index % productImages.length]
+  }
+}
+
 export async function getProducts(): Promise<Product[]> {
   const { rows } = await pool.query<Product>(
     `SELECT id, slug, name, category, price, description, image, in_stock, created_at
      FROM products
      ORDER BY id ASC`
   )
-  return rows
+  return rows.map(withProductImage)
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
@@ -59,7 +67,15 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
      LIMIT 1`,
     [slug]
   )
-  return rows[0] ?? null
+  if (!rows[0]) return null
+  const indexResult = await pool.query<{ rn: number }>(
+    `SELECT rn::int FROM (
+       SELECT slug, ROW_NUMBER() OVER (ORDER BY id ASC) - 1 AS rn
+       FROM products
+     ) ranked WHERE slug = $1`,
+    [slug]
+  )
+  return withProductImage(rows[0], indexResult.rows[0]?.rn ?? 0)
 }
 
 export async function createOrder(payload: OrderPayload) {

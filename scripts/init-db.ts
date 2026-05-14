@@ -1,22 +1,11 @@
-import 'dotenv/config'
 import { config } from 'dotenv'
 
 config({ path: '.env.local' })
 
-import { pool } from '../lib/db'
-
-const products = [
-  ['linen-midi-dress', 'Льняное платье миди', 'Платья', 12900, 'Лаконичное платье силуэта midi из натурального льна.'],
-  ['silk-top-cream', 'Шёлковый топ Cream', 'Топы', 6900, 'Минималистичный топ с мягкой линией плеча.'],
-  ['wide-trousers-black', 'Широкие брюки Black', 'Брюки', 9800, 'Высокая посадка, струящаяся ткань, чистая архитектура образа.'],
-  ['oversize-blazer-sand', 'Жакет Oversize Sand', 'Жакеты', 18900, 'Свободный жакет песочного оттенка для капсульного гардероба.'],
-  ['knit-cardigan-milk', 'Кардиган Milk', 'Трикотаж', 11200, 'Мягкий фактурный кардиган с аккуратной фурнитурой.'],
-  ['minimal-skirt-stone', 'Юбка Minimal Stone', 'Юбки', 7900, 'Прямая юбка спокойного оттенка с идеальной посадкой.'],
-  ['cotton-shirt-white', 'Рубашка Cotton White', 'Рубашки', 8500, 'Белая хлопковая рубашка с чистой линией кроя.'],
-  ['wool-coat-graphite', 'Пальто Wool Graphite', 'Верхняя одежда', 24900, 'Тёплое пальто графитового цвета с выразительным силуэтом.']
-]
-
 async function main() {
+  const { pool } = await import('../lib/db')
+  const { fallbackProducts } = await import('../lib/fallback')
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS products (
       id SERIAL PRIMARY KEY,
@@ -49,16 +38,18 @@ async function main() {
     );
   `)
 
-  for (const [slug, name, category, price, description] of products) {
+  for (const product of fallbackProducts) {
     await pool.query(
-      `INSERT INTO products (slug, name, category, price, description)
-       VALUES ($1, $2, $3, $4, $5)
+      `INSERT INTO products (slug, name, category, price, description, image, in_stock)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
        ON CONFLICT (slug) DO UPDATE SET
         name = EXCLUDED.name,
         category = EXCLUDED.category,
         price = EXCLUDED.price,
-        description = EXCLUDED.description`,
-      [slug, name, category, price, description]
+        description = EXCLUDED.description,
+        image = EXCLUDED.image,
+        in_stock = EXCLUDED.in_stock`,
+      [product.slug, product.name, product.category, product.price, product.description, product.image, product.in_stock]
     )
   }
 
@@ -69,6 +60,5 @@ async function main() {
 
 main().catch(async (error) => {
   console.error(error)
-  await pool.end()
   process.exit(1)
 })
