@@ -1,3 +1,4 @@
+import { CartIndicator } from '@/components/CartIndicator'
 import { CheckoutForm } from '@/components/CheckoutForm'
 import { DesignFrame } from '@/components/DesignFrame'
 
@@ -16,6 +17,7 @@ export default function CheckoutPage() {
     >
       <section className="checkout-layer" aria-label="Форма оформления заказа">
         <CheckoutForm />
+        <CartIndicator />
       </section>
     </DesignFrame>
   )

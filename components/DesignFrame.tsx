@@ -43,7 +43,7 @@ export function DesignFrame({ src, width, height, alt, hotspots = [], children, 
         ))}
         {children}
       </section>
-      {status ? <aside className="floating-status">{status}</aside> : null}
+      {status ? <aside className="floating-status" aria-live="polite">{status}</aside> : null}
     </main>
   )
 }

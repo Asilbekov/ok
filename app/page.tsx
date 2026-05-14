@@ -1,3 +1,4 @@
+import { CartIndicator } from '@/components/CartIndicator'
 import { DesignFrame } from '@/components/DesignFrame'
 
 export default function HomePage() {
@@ -14,6 +15,8 @@ export default function HomePage() {
         { href: '/product', label: 'Открыть карточку товара', left: 25.2, top: 48.2, width: 16.0, height: 12.6 },
         { href: '/checkout', label: 'Оформить заказ', left: 76.0, top: 3.5, width: 9.2, height: 1.5 }
       ]}
-    />
+    >
+      <CartIndicator />
+    </DesignFrame>
   )
 }

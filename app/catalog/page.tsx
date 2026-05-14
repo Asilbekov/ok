@@ -1,3 +1,4 @@
+import { CartIndicator } from '@/components/CartIndicator'
 import { DesignFrame } from '@/components/DesignFrame'
 import { getProducts } from '@/lib/db'
 import { fallbackProducts } from '@/lib/fallback'
@@ -26,8 +27,13 @@ export default async function CatalogPage() {
         { href: `/product/${products[0]?.slug ?? 'linen-midi-dress'}`, label: 'Открыть первый товар', left: 25.0, top: 17.2, width: 16.0, height: 14.4 },
         { href: `/product/${products[1]?.slug ?? 'silk-top-cream'}`, label: 'Открыть второй товар', left: 42.0, top: 17.2, width: 16.0, height: 14.4 },
         { href: `/product/${products[2]?.slug ?? 'wide-trousers-black'}`, label: 'Открыть третий товар', left: 59.1, top: 17.2, width: 16.0, height: 14.4 },
-        { href: '/checkout', label: 'Оформить заказ', left: 76.0, top: 4.4, width: 10.0, height: 1.8 }
+        { href: '/checkout', label: 'Оформить заказ', left: 76.0, top: 4.4, width: 10.0, height: 1.8 },
+        { href: `/product/${products[3]?.slug ?? 'oversize-blazer-sand'}`, label: 'Открыть четвёртый товар', left: 25.0, top: 37.2, width: 16.0, height: 14.4 },
+        { href: `/product/${products[4]?.slug ?? 'knit-cardigan-milk'}`, label: 'Открыть пятый товар', left: 42.0, top: 37.2, width: 16.0, height: 14.4 },
+        { href: `/product/${products[5]?.slug ?? 'minimal-skirt-stone'}`, label: 'Открыть шестой товар', left: 59.1, top: 37.2, width: 16.0, height: 14.4 }
       ]}
-    />
+    >
+      <CartIndicator />
+    </DesignFrame>
   )
 }

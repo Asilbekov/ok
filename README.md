@@ -8,6 +8,7 @@
   - Кликабельная навигация поверх оригинальных SVG-макетов.
   - Каталог товаров и карточка товара связаны с PostgreSQL Neon.
   - Форма оформления заказа сохраняет заказ в PostgreSQL Neon через API route.
+  - Клиентская корзина работает через localStorage и невидимые/минимальные overlay-controls поверх SVG.
 
 ## Completed Features
 - Главная страница: `/`
@@ -16,6 +17,7 @@
 - Оформление заказа: `/checkout`
 - API товаров: `GET /api/products`
 - API заказов: `POST /api/orders`
+- Интерактивная корзина: добавление товара с карточки, счётчик корзины, очистка корзины, заказ выбранных товаров
 - Таблицы PostgreSQL: `products`, `orders`, `order_items`
 - Seed-данные товаров в Neon PostgreSQL
 
@@ -77,5 +79,5 @@ pm2 start ecosystem.config.cjs
 ## Not Yet Implemented / Recommended Next Steps
 - Exact hotspot coordinates can be fine-tuned after visual QA in browser.
 - Add admin panel for editing products/orders.
-- Add cart state with multiple products instead of default single-product quick order.
+- Extend product-card hotspots to all products if future SVG versions expose exact coordinates.
 - Add production hosting env variables before deployment.

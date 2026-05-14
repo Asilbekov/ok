@@ -1,4 +1,6 @@
+import { CartIndicator } from '@/components/CartIndicator'
 import { DesignFrame } from '@/components/DesignFrame'
+import { ProductActions } from '@/components/ProductActions'
 import { getProductBySlug } from '@/lib/db'
 import { fallbackProducts } from '@/lib/fallback'
 
@@ -31,7 +33,8 @@ export default async function ProductPage({ params }: Props) {
       hotspots={[
         { href: '/', label: 'На главную', left: 7.2, top: 4.4, width: 9.2, height: 1.7 },
         { href: '/catalog', label: 'Все товары', left: 16.9, top: 4.4, width: 9.2, height: 1.7 },
-        { href: '/checkout', label: 'Оформить заказ', left: 52.0, top: 43.4, width: 23.4, height: 3.2 }
+        { href: '/checkout', label: 'Оформить заказ', left: 52.0, top: 43.4, width: 23.4, height: 3.2 },
+        { href: '/checkout', label: 'Корзина', left: 75.9, top: 4.4, width: 8.8, height: 1.7 }
       ]}
     >
       <article className="product-data-panel" aria-live="polite">
@@ -40,6 +43,8 @@ export default async function ProductPage({ params }: Props) {
         <p>{product.description}</p>
         <strong>{money.format(product.price)} ₽</strong>
       </article>
+      <ProductActions product={product} />
+      <CartIndicator />
     </DesignFrame>
   )
 }

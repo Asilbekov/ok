@@ -152,3 +152,45 @@ button, input, textarea { font: inherit; }
   .design-shell { justify-content: flex-start; overflow-x: hidden; }
   .floating-status { left: 12px; right: 12px; bottom: 12px; border-radius: 20px; }
 }
+
+.action-hotspot {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+}
+
+.add-to-cart-hotspot {
+  left: 52%;
+  top: 43.4%;
+  width: 23.4%;
+  height: 3.2%;
+}
+
+.clear-cart-button {
+  background: transparent !important;
+  color: rgba(24, 22, 20, .64) !important;
+  border: 1px solid rgba(24, 22, 20, .18) !important;
+}
+
+.cart-counter {
+  position: absolute;
+  z-index: 9;
+  left: 83.8%;
+  top: 4.05%;
+  min-width: clamp(16px, 1.25vw, 24px);
+  height: clamp(16px, 1.25vw, 24px);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #181614;
+  color: #f9f7f5;
+  font-size: clamp(10px, .64vw, 12px);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.checkout-layer .cart-counter {
+  left: 99%;
+  top: -17%;
+}
